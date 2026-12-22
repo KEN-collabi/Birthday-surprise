@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1b102b, #52234f, #a34b70);
+  color: white;
+  font-family: Georgia, serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.container {
+  padding: 65px 20px;
+}
+
+h1 {
+  font-size: 42px;
+  color: #ffb6d5;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px pink; }
+  to { text-shadow: 0 0 25px hotpink; }
+}
+
+.subtitle {
+  margin-top: 15px;
+  font-size: 18px;
+}
+
+.cake {
+  font-size: 100px;
+  margin: 35px 0;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-12px); }
+}
+
+.message {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 25px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 20px;
+  line-height: 1.8;
+  backdrop-filter: blur(10px);
+}
+
+button {
+  background: #ff8fbd;
+  color: #36172c;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+  background: #ffc1dc;
+}
+
+#surprise {
+  display: none;
+  margin: 25px auto;
+  font-size: 22px;
+  color: #ffd5e8;
+  animation: glow 2s infinite alternate;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  font-size: 22px;
+  animation: float 6s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+footer {
+  padding: 30px;
+  color: #ffc4df;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Happy Birthday ❤️</h1>
+
+  <p class="subtitle">
+    To the most special girl in my world ✨
+  </p>
+
+  <div class="cake">🎂</div>
+
+  <div class="message">
+    <h2>Dear My Love 💗</h2>
+
+    <p>
+      Happy Birthday, my princess! 🥺💕
+      <br><br>
+      Today is your special day.
+      May your life be filled with happiness,
+      beautiful memories, endless laughter,
+      and all the dreams you wish to achieve.
+      <br><br>
+      Never forget how special you are.
+      You deserve all the beautiful things
+      this world has to offer.
+      <br><br>
+      I hope your birthday is as wonderful
+      as you are. ❤️
+    </p>
+  </div>
+
+  <button onclick="showSurprise()">
+    Open Your Surprise 💌
+  </button>
+
+  <div id="surprise">
+    You are my favorite person. ❤️
+    <br>
+    Happy Birthday, My Love! 🎀
+    <br><br>
+    🌹 I hope your wishes come true! 🌹
+  </div>
+
+</div>
+
+<footer>
+  Made with ❤️ Just for You
+</footer>
+
+<script>
+function showSurprise() {
+  document.getElementById("surprise").style.display = "block";
+  createHearts(35);
+}
+
+function createHearts(amount = 1) {
+  for (let i = 0; i < amount; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["❤️", "💗", "💕", "🌸"][Math.floor(Math.random() * 4)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+  }
+}
+
+setInterval(() => createHearts(), 800);
+</script>
+
+</body>
+</html>
